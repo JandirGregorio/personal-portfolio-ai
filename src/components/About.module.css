@@ -1,0 +1,135 @@
+.head {
+  margin-bottom: var(--space-10);
+}
+.heading {
+  font-size: var(--text-3xl);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas:
+    'portrait bio'
+    'skills creed';
+}
+
+.tile {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-6);
+}
+.tileTitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* --- Portrait --- */
+.portrait {
+  grid-area: portrait;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: center;
+}
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 55%, #000)
+  );
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  letter-spacing: 0.02em;
+}
+.portraitCaption {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* --- Bio --- */
+.bio {
+  grid-area: bio;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+}
+.bioPara {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--fg);
+  max-width: 62ch;
+}
+.bioPara:not(:first-child) {
+  color: var(--fg-muted);
+}
+
+/* --- Skills --- */
+.skills {
+  grid-area: skills;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-muted);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+/* --- Creed --- */
+.creed {
+  grid-area: creed;
+  background-color: var(--surface-muted);
+}
+.creedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.creedItem {
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--fg);
+}
+.creedItem:not(:last-child)::after {
+  content: '·';
+  color: var(--accent);
+  margin-left: var(--space-3);
+}
+
+/* --- Responsive --- */
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'portrait'
+      'bio'
+      'skills'
+      'creed';
+  }
+}

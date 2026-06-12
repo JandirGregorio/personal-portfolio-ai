@@ -1,0 +1,52 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  color: var(--fg);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+.toggle:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.iconWrap {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.sun,
+.moon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity var(--dur-med) ease,
+    transform var(--dur-med) var(--ease-out);
+}
+
+/* Light mode: sun visible, moon tucked away. */
+.iconWrap[data-dark='false'] .sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.iconWrap[data-dark='false'] .moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+/* Dark mode: moon visible, sun rotates out. */
+.iconWrap[data-dark='true'] .sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+.iconWrap[data-dark='true'] .moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}

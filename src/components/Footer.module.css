@@ -1,0 +1,33 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-8);
+}
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.copy,
+.note {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+.mark {
+  color: var(--fg);
+  display: inline-flex;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.mark:hover {
+  transform: translateY(-3px) rotate(-8deg);
+}
+
+@media (max-width: 600px) {
+  .inner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-3);
+  }
+}

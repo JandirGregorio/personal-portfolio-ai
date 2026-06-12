@@ -1,0 +1,153 @@
+.head {
+  max-width: 60ch;
+  margin-bottom: var(--space-10);
+}
+.heading {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-3);
+}
+.lede {
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+/* --- Bento grid: featured spans 2 cols + 2 rows --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  grid-auto-rows: 1fr;
+}
+.cell {
+  display: flex;
+}
+.featuredCell {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* --- Card --- */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) ease,
+    border-color var(--dur-med) ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+}
+.card:focus-within {
+  border-color: var(--accent);
+}
+
+/* Cover — abstract accent panel instead of a stock image. */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--card-accent) 16%, var(--surface)),
+      var(--surface)
+    );
+  color: var(--card-accent);
+  border-bottom: 1px solid var(--border);
+}
+.featured .cover {
+  height: 180px;
+}
+.coverIcon {
+  opacity: 0.85;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  flex: 1;
+}
+.cardTitle {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+.featured .cardTitle {
+  font-size: var(--text-2xl);
+}
+.cardDesc {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+.featured .cardDesc {
+  font-size: var(--text-base);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.chip {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-muted);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+}
+
+.cardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg);
+  transition: color var(--dur-fast) ease;
+}
+.cardLink:hover {
+  color: var(--accent);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .featuredCell {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .featuredCell {
+    grid-column: span 1;
+  }
+}
